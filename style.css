@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #f5f5f5;
+}
+
+.ejercicio {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+hr {
+    margin: 30px 0;
+    border: none;
+    border-top: 2px solid #ddd;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 10px;
+    margin: 5px;
+    width: 300px;
+    border: 2px solid #ddd;
+}
+
+/* EJERCICIO 1: Lista de tareas */
+
+#listaTareas {
+    list-style: none;
+    margin-top: 20px;
+}
+
+#listaTareas li {
+    background: #f0f0f0;
+    padding: 10px;
+    margin: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#mensajeVacio {
+    color: #888;
+    margin-top: 10px;
+}
+
+/* EJERCICIO 2: Tema oscuro */
+
+body.dark-mode {
+    background-color: #222;
+    color: white;
+}
+
+body.dark-mode .ejercicio {
+    background-color: #333;
+}
+
+/* EJERCICIO 3: Galería */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.galeria img {
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+#imagenGrande {
+    margin-bottom: 20px;
+    min-height: 50px;
+}
+
+#imagenGrande img {
+    max-width: 400px;
+    border: 3px solid #007bff;
+}
+
+/* EJERCICIO 4: Reloj */
+
+#reloj {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* EJERCICIO 5: Juego de clic */
+
+#areaJuego {
+    position: relative;
+    width: 500px;
+    height: 400px;
+    background-color: #eee;
+    margin: 20px auto;
+}
+
+#objetivo {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+}
+
+/* EJERCICIO 6: Quiz */
+
+#opciones button {
+    display: block;
+    width: 300px;
+    margin: 10px auto;
+    padding: 15px;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* EJERCICIO 7: Formulario */
+
+#formulario div {
+    margin: 15px 0;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    display: block;
+}
+
+input.valido {
+    border-color: green;
+}
+
+input.invalido {
+    border-color: red;
+}
+
+/* EJERCICIO 8: Calculadora */
+
+.calculadora {
+    width: 250px;
+    margin: 0 auto;
+}
+
+#display {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+}
+
+.botones button {
+    padding: 20px;
+    font-size: 18px;
+}
+
+/* EJERCICIO 9: Texto mágico */
+
+#textoMagico {
+    margin-top: 20px;
+    font-size: 24px;
+    min-height: 40px;
+}
+
+/* EJERCICIO 10: Menú desplegable */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-principal {
+    padding: 15px 30px;
+}
+
+.submenu {
+    list-style: none;
+    background: white;
+    border: 1px solid #ddd;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 200px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s;
+}
+
+.submenu.activo {
+    max-height: 200px;
+}
+
+.submenu li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.submenu li:hover {
+    background-color: #f0f0f0;
+}
