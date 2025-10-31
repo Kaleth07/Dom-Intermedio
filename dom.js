@@ -13,6 +13,28 @@ function actualizarMensaje() {
     }
 }
 
+// --- función para guardar las tareas en localStorage ---
+function guardarTareas() {
+    const tareas = [];
+    listaTareas.querySelectorAll('li span').forEach(span => {
+        tareas.push(span.textContent);
+    });
+    localStorage.setItem('tareas', JSON.stringify(tareas)); 
+}
+
+function cargarTareas() {
+    const tareasGuardadas = JSON.parse(localStorage.getItem('tareas')) || [];
+    tareasGuardadas.forEach(t => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+            <span>${t}</span>
+            <button class="btn-eliminar">Eliminar</button>
+        `;
+        listaTareas.appendChild(li);
+    });
+    actualizarMensaje();
+}
+
 btnAgregar.addEventListener('click', () => {
     if (inputTarea.value.trim() !== '') {
         const li = document.createElement('li');
@@ -23,6 +45,7 @@ btnAgregar.addEventListener('click', () => {
         listaTareas.appendChild(li);
         inputTarea.value = '';
         actualizarMensaje();
+        guardarTareas(); // 
     }
 });
 
@@ -30,18 +53,33 @@ listaTareas.addEventListener('click', (e) => {
     if (e.target.classList.contains('btn-eliminar')) {
         e.target.parentElement.remove();
         actualizarMensaje();
+        guardarTareas(); 
     }
 });
 
-actualizarMensaje();
+cargarTareas();
 
 // EJERCICIO 2: Cambiador de tema
 
 const btnTema = document.getElementById('btnTema');
 
+// --- al cargar la página, revisa si estaba activado ---
+if (localStorage.getItem('tema') === 'oscuro') {
+    document.body.classList.add('dark-mode');
+}
+
+// --- evento: cambiar tema ---
 btnTema.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
+
+    // guarda el estado en localStorage
+    if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('tema', 'oscuro');
+    } else {
+        localStorage.setItem('tema', 'claro');
+    }
 });
+
 
 // EJERCICIO 3: Galería con ampliación
 
